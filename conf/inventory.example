@@ -1,0 +1,28 @@
+# Узлы стенда для ULIM.
+# Скопируйте в conf/inventory.conf и заполните под свой стенд.
+# Файл inventory.conf с паролями в git не попадает (.gitignore).
+#
+# ULIM с главной машины ходит по SSH на узлы и может:
+#   ulim hosts                 проверить доступность
+#   ulim scan                  собрать сетевую картину всех узлов
+#   ulim deploy УЗЕЛ МОДУЛЬ     применить модуль на узле (там же бэкап/откат)
+#
+# [node:DE-ISP]
+# host = 192.168.100.254
+# user = sshuser
+# port = 22
+# key = ~/.ssh/id_ed25519
+#
+# [node:DE-HQ-SRV]
+# host = 192.168.100.1
+# user = sshuser
+# password = учебный-пароль        # используется через sshpass (SSHPASS), не в argv
+# become = true                   # если нужен sudo на узле
+
+# Для настройки из экрана «Виртуальные машины Proxmox» имя секции должно
+# точно совпадать с именем гостя в Proxmox (или его VMID). host — адрес внутри
+# гостевой ОС, доступный по SSH с рабочей машины; это не адрес узла Proxmox.
+# [node:DE-HQ-CLI]
+# host = 192.168.100.20
+# user = root
+# key = ~/.ssh/id_ed25519
