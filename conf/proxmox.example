@@ -1,0 +1,11 @@
+# Удалённый Proxmox VE API (не добавляйте секреты в git).
+# Скопируйте этот файл в conf/proxmox.conf и задайте права chmod 600.
+# Локальный хост Proxmox обнаруживается автоматически через pvesh.
+[proxmox]
+url = https://pve.example:8006
+# Формат: пользователь@realm!имя-токена
+# Например: ulim@pam!readonly
+token_id =
+token_secret =
+# Необязательно: путь к CA, подписавшему TLS-сертификат API.
+# ca_file = /etc/ssl/certs/proxmox-ca.pem
